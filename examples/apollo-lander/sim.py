@@ -14,7 +14,9 @@ from schematic import build as build_schematic
 
 SIMULATION_RATE_HZ = 120.0
 SIM_TIME_STEP = 1.0 / SIMULATION_RATE_HZ
-TELEMETRY_RATE_HZ = 40.0
+# post_step sees only the last tick of each telemetry frame. Give the
+# guidance loop every tick so its five-tick period stays at 24 Hz.
+TELEMETRY_RATE_HZ = SIMULATION_RATE_HZ
 GUIDANCE_RATE_HZ = 24.0
 PDI_START = datetime(1969, 7, 20, 20, 9, 53, 164000, tzinfo=timezone.utc)
 START_TIMESTAMP_US = int(PDI_START.timestamp() * 1_000_000)

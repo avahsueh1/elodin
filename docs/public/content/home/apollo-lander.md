@@ -154,10 +154,15 @@ The important distinction for SITL is this: **the deterministic physics runs as 
 systems, but everything that talks to the outside world happens in a `post_step`
 callback** — plain Python that runs after each tick.
 
-#### Run real Python every tick: `post_step` and `StepContext`
+#### Run Python on each telemetry frame with `post_step` and `StepContext`
 
-`world.run(..., post_step=fn)` calls your function after each simulation tick (and
-`pre_step=fn` before it). Your callback receives the tick number and a
+`world.run(..., post_step=fn)` calls your function after each telemetry frame
+with the frame's last tick. Apollo sets telemetry and physics to 120 Hz so
+the callback sees every tick and can exchange guidance commands every five
+ticks (24 Hz). At 40 Hz telemetry the callback would see ticks 2, 5, 8, ...,
+so only every fifteenth tick would trigger the exchange.
+
+Your callback receives the tick number and a
 `StepContext`, which gives you direct read/write access to the simulation database.
 Crucially, **this is normal Python, not JAX** — so you can open sockets, call
 libraries, and manage state across ticks.

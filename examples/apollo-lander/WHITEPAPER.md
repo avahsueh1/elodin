@@ -457,7 +457,7 @@ entity, so the playback never collides with the simulated lander's physics.
 
 Because the replay runs inside the compiled simulation, the reference arrays
 become JIT-time constants, the replay costs a few interpolations per tick, and
-the truth telemetry lands on exactly the same 40 Hz commit clock as the
+the truth telemetry lands on exactly the same 120 Hz commit clock as the
 simulated vehicle — so exports line up row-for-row.
 
 ---
@@ -672,7 +672,7 @@ recompiling.
 | Physics step | 120 Hz | `SIMULATION_RATE_HZ` |
 | Guidance update | 24 Hz | every 5th tick; matches a modest autopilot rate |
 | Truth replay | 120 Hz | in-sim `truth_playback` system, every tick |
-| Telemetry to DB | 40 Hz | `telemetry_rate` |
+| Telemetry to DB | 120 Hz | one tick per frame so `post_step` sees every guidance tick |
 | Editor playback | 30× real time | `default_playback_speed` |
 
 Running guidance slower than the physics is realistic (autopilots run at tens of
